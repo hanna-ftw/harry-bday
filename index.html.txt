@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Harry</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fff8e7, #f4e1c1);
+      font-family: 'Georgia', serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 4em;
+      margin-top: 20vh;
+      color: #d4af37;
+      animation: fadeIn 2s ease-in-out;
+    }
+    #message {
+      font-size: 1.3em;
+      max-width: 600px;
+      margin: 20px auto;
+      color: #5a4634;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      min-height: 3em;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Birthday Harry</h1>
+  <div id="message"></div>
+
+  <audio autoplay loop>
+    <source src="https://www.youtube.com/watch?v=V_RJykX0mtA" type="audio/mpeg">
+    <!-- Fallback if needed: https://soundcloud.com/bennymartinpianist/maroon-5-memories-piano-instrumental -->
+  </audio>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // Typewriter effect
+    const messageEl = document.getElementById('message');
+    const text = "Wishing you a day filled with elegance, joy, and unforgettable moments — [Your message here]";
+    let idx = 0;
+    function typeWriter() {
+      if (idx < text.length) {
+        messageEl.textContent += text.charAt(idx);
+        idx++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    setTimeout(typeWriter, 2000); // starts after the title fades in
+
+    // Confetti Animation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiPieces = [];
+    for (let i = 0; i < 100; i++) {
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 50 + 50,
+        color: "hsl(45, 80%, " + (50 + Math.random() * 30) + "%)",
+        tilt: Math.random() * 10 - 10,
+        tiltAngleIncrement: Math.random() * 0.07 + 0.05,
+        tiltAngle: 0
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+        ctx.stroke();
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confettiPieces.forEach(p => {
+        p.tiltAngle += p.tiltAngleIncrement;
+        p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+        p.tilt = Math.sin(p.tiltAngle - p.r / 4) * 15;
+        if (p.y > canvas.height) {
+          p.x = Math.random() * canvas.width;
+          p.y = -20;
+        }
+      });
+    }
+
+    function loop() {
+      drawConfetti();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+
+</body>
+</html>
