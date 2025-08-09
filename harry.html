@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Harry</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fff8e7, #f4e1c1);
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5em;
+      margin-top: 20vh;
+      background: linear-gradient(90deg, #d4af37, #f6e27a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeIn 2s ease-in-out;
+    }
+    #message {
+      font-size: 1.4em;
+      max-width: 600px;
+      margin: 20px auto;
+      color: #5a4634;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      min-height: 3em;
+      animation: fadeIn 3s ease-in-out 1s forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday Harry</h1>
+  <div id="message">[Your message here]</div>
+
+  <!-- Confetti animation -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Embedded Background Music -->
+  <iframe
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/7CrWnyqaIjY?autoplay=1&loop=1&playlist=7CrWnyqaIjY"
+    frameborder="0"
+    allow="autoplay"
+  ></iframe>
+
+  <script>
+    // Confetti effect
+    const confetti = document.getElementById('confetti');
+    const ctx = confetti.getContext('2d');
+    let W = window.innerWidth,
+      H = window.innerHeight;
+    confetti.width = W;
+    confetti.height = H;
+
+    const particles = [];
+    for (let i = 0; i < 150; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H - H,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 150,
+        color: \`hsl(\${Math.random() * 50 + 40}, 70%, 60%)\`,
+        tilt: Math.floor(Math.random() * 10) - 10,
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.moveTo(p.x, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+        ctx.fill();
+      });
+      update();
+    }
+
+    let angle = 0;
+    function update() {
+      angle += 0.01;
+      particles.forEach((p) => {
+        p.y += Math.cos(angle + p.d) + 1 + p.r / 2;
+        p.x += Math.sin(angle);
+        if (p.y > H) {
+          p.x = Math.random() * W;
+          p.y = -10;
+        }
+      });
+    }
+
+    setInterval(draw, 20);
+    window.addEventListener('resize', () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      confetti.width = W;
+      confetti.height = H;
+    });
+  </script>
+</body>
+</html>
